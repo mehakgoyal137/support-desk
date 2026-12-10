@@ -49,6 +49,10 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Something went wrong on the server.' });
 });
 
-app.listen(config.port, () => {
-  console.log(`API listening on port ${config.port}`);
-});
+if (require.main === module) {
+  app.listen(config.port, () => {
+    console.log(`API listening on port ${config.port}`);
+  });
+}
+
+module.exports = app;
