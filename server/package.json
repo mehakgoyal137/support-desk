@@ -1,0 +1,28 @@
+{
+  "name": "support-desk-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API for the shared support ticket queue",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "migrate": "node db/migrate.js",
+    "seed": "node db/seed.js",
+    "seed:if-empty": "node db/seed.js --if-empty",
+    "db:reset": "node db/reset.js && node db/migrate.js && node db/seed.js",
+    "start:prod": "node db/migrate.js && node db/seed.js --if-empty && node src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  }
+}
