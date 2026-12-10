@@ -21,12 +21,18 @@ export function AuthProvider({ children }) {
     setUser(d.user);
   }
 
+  async function register(name, email, password) {
+    const d = await api('/auth/register', { method: 'POST', body: { name, email, password } });
+    setToken(d.token);
+    setUser(d.user);
+  }
+
   function logout() {
     setToken(null);
     setUser(null);
   }
 
-  return <AuthContext.Provider value={{ user, loading, login, logout }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, loading, login, register, logout }}>{children}</AuthContext.Provider>;
 }
 
 export const useAuth = () => useContext(AuthContext);
