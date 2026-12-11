@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth';
+import { useTheme } from '../theme';
 
 const DEMO = [
   ['Supervisor', 'supervisor@demo.test', 'Supervisor@123'],
@@ -9,6 +10,7 @@ const DEMO = [
 
 export default function Login() {
   const { user, login, register } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const [mode, setMode] = useState('login');
   const [name, setName] = useState('');
@@ -64,6 +66,14 @@ export default function Login() {
 
   return (
     <div className="login-page">
+      <button
+        type="button"
+        className="login-theme-btn"
+        onClick={toggleTheme}
+        title="Toggle light/dark mode"
+      >
+        {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
+      </button>
       <form className="card login-card" onSubmit={submit}>
         <div className="login-header">
           <div className="login-badge">SD</div>
