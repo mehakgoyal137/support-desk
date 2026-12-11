@@ -54,6 +54,9 @@ Mistakes in the generated code, found by testing:
   that re-fetched `/auth/me`). Replaced with the signed-in user from the auth context.
 - **The seed produced almost no Pending tickets** (1 of 86), because every customer eventually replied.
   Changed it so some recent tickets stay waiting on the customer.
+- **Switched deployment from Render/Supabase to Vercel serverless** (`server/api/index.js` + `rewrites`) and Neon PostgreSQL after hitting card verification and Vercel CLI `fsPath` build errors, and aligned `CORS_ORIGIN` with the production frontend domain.
+- **Added agent self-registration** (`POST /api/auth/register` locked to the `agent` role), a tabbed Login/Register UI, light/dark mode toggle, redesigned dashboard charts, and unit tests for ticket input validation (`server/test/validation.test.js`).
+- **Removed the duplicate `+ New ticket` button** from the topbar and polished Queue filter chips and dropdowns.
 
 ## Deployment, Git history, and Neon/Vercel migration
 
