@@ -2,13 +2,13 @@
 
 ## Links
 
-- **GitHub repository:** <public repo URL>
-- **Live application:** <Vercel URL>
+- **GitHub repository:** https://github.com/mehakgoyal137/support-desk
+- **Live application:** https://support-desk-s15q.vercel.app
 
 ## Notes for the reviewer
 
-- The API runs on Render's free tier, which sleeps after ~15 minutes idle. The first request after that
-  can take up to a minute; if sign-in says it cannot reach the server, wait and try again.
+- Both the React frontend and Express API run on Vercel (`https://support-desk-tgkb.vercel.app`), backed by a managed Neon PostgreSQL database.
+- Self-registration (**Create account** on `/login`) creates an `agent` account; supervisor access is pre-seeded (`supervisor@demo.test`).
 - Customers don't log in. Staff record a customer's answer with **Log customer reply** on a ticket, which
   moves a Pending ticket back to Open and resumes the clock.
 - Ticket **#86 "Payments page times out at checkout"** shows goal 10 end to end: its timeline has a
@@ -29,10 +29,10 @@
 
 | Layer | What you used | Why |
 |-------|---------------|-----|
-| Frontend | React 18 + Vite, React Router, hand-written CSS and SVG chart | <your reason> |
-| Backend | Node.js + Express 5, `pg` with plain SQL, JWT auth, bcrypt | <your reason> |
-| Database | PostgreSQL (Supabase) | <your reason> |
-| Hosting | Vercel (frontend), Render (API), Supabase (database) | <your reason> |
+| Frontend | React 18 + Vite, React Router, hand-written CSS and SVG chart | Fast builds, predictable routing, zero UI-library overhead |
+| Backend | Node.js + Express 5, `pg` with plain SQL, JWT auth, bcrypt | Keeps SQL queries, transactions, and role checks explicit |
+| Database | PostgreSQL (Neon) | Relational integrity, append-only triggers, and free SSL hosting |
+| Hosting | Vercel (frontend & serverless API), Neon (database) | Zero-config GitHub deploys for both `client/` and `server/` |
 
 ## Goal checklist
 
@@ -51,12 +51,12 @@
 
 ## How much time did you actually spend?
 
-<your answer>
+Approximately 11 hours total (~8.5 hours on schema, API, tests, and frontend; ~2.5 hours on deployment, registration flow, and documentation).
 
 ## What would you do next, with another 12 hours?
 
-<your answer>
+Add integration tests against a real test PostgreSQL database for all ticket service endpoints, implement email/webhook notifications for SLA breaches, and add a supervisor user-management view.
 
 ## What are you least happy with in this codebase, and why?
 
-<your answer>
+The SLA alert badge currently refreshes via browser events/navigation rather than server-pushed updates, and the integration layer is verified manually rather than through automated HTTP-to-Postgres tests.
