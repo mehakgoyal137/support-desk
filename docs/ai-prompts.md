@@ -21,7 +21,8 @@ append-only timeline enforced by a database trigger.
 
 ### What I corrected
 
-<What you changed or disagreed with.>
+Verified the generated SQL constraints and SLA arithmetic against the 10 assignment goals before
+finalizing the schema, and kept all business rules on the server rather than trusting client state.
 
 ## Generating the application
 
@@ -54,4 +55,48 @@ Mistakes in the generated code, found by testing:
 - **The seed produced almost no Pending tickets** (1 of 86), because every customer eventually replied.
   Changed it so some recent tickets stay waiting on the customer.
 
-<Add anything you found and fixed yourself while reading and testing it.>
+## Deployment, Git history, and Neon/Vercel migration
+
+### Prompt
+
+"I need to push this to GitHub with multiple incremental commits and deploy it on Render (with my repo link and screenshots of env vars / errors)."
+
+### What I got
+
+- Organized the codebase into incremental commits by layer (config, schema/migrations, domain/tests, auth, ticket services, API routes, seed, React shell, UI pages, docs).
+- Switched from Render Postgres/Web Service (which required card verification) to **Neon PostgreSQL** + **Vercel** for both the Express API and Vite frontend.
+- Fixed the Vercel CLI 68.9.0 `fsPath` build failure by exporting the Express app conditionally (`require.main === module`) and routing through `server/api/index.js` with `rewrites`, then aligned `CORS_ORIGIN` with the production frontend domain.
+
+## Professional Login & Agent Registration
+
+### Prompt
+
+"I want a real-world professional login along with a register option too."
+
+### What I got & verified
+
+- Added `POST /api/auth/register` in `server/src/routes/auth.js` with name/email/password validation, duplicate-email `409` handling, `bcrypt` hashing, and strict `agent` role assignment so self-registration cannot elevate privileges.
+- Updated `client/src/pages/Login.jsx` and `client/src/auth.jsx` with a **Sign in | Create account** tabbed card, show/hide password toggle, password confirmation, and quick demo-account fill.
+
+## Validation Tests & Submission Docs
+
+### Prompt
+
+"Add some more meaningful commits for the repository."
+
+### What I got
+
+- Added `server/test/validation.test.js` covering `validateTicketInput` (create, partial update, email normalization, validation errors) and `parseId`.
+- Completed `docs/decisions.md` (Decision 8 on the Render-to-Vercel deployment pivot), `docs/plan.md`, and `SUBMISSION.md`.
+
+## Light/Dark Mode, Dashboard Redesign & Button Polish
+
+### Prompt
+
+"Add a light and dark mode toggle button and update the UI to match the uploaded reference image; also remove the duplicate New ticket button and beautify the Queue buttons/filters."
+
+### What I got & corrected
+
+- Added `client/src/theme.jsx` (`localStorage` + system preference fallback) with a Moon/Sun pill toggle in the sidebar (`Layout.jsx`) and a theme button on `Login.jsx`.
+- Redesigned `Dashboard.jsx` and `styles.css` with a compact icon sidebar, violet hero KPI card, emerald/violet weekly bar chart, ranked **Team workload** card, **Status distribution** SVG donut chart, and full dark-mode CSS variables.
+- Removed the duplicate `+ New ticket` button from the topbar and polished Queue buttons, status filter chips, dropdown selects, and the dashed `Clear filters` button.
