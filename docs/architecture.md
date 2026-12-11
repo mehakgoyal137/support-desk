@@ -29,10 +29,10 @@ the database (a `pg` connection pool, max 5 connections, session pinned to UTC).
 | Piece      | Local                     | Deployed                                   |
 |------------|---------------------------|--------------------------------------------|
 | Frontend   | Vite dev server :5173     | Vercel (static build of `client/`)         |
-| API        | Node :4000                | Render free web service (`server/`)        |
-| Database   | Docker Postgres 16 :5432  | Supabase free Postgres (session pooler)    |
+| API        | Node :4000                | Vercel serverless (`server/api/index.js`)  |
+| Database   | Docker Postgres 16 :5432  | Neon managed PostgreSQL (SSL)              |
 
-On Render, the start command runs migrations, seeds only if the database is empty, then starts the API.
+Database migrations and initial demo seeding are run once against Neon via `npm run migrate` and `npm run seed`.
 
 ## Request path: an agent moves a ticket to Pending
 
