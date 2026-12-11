@@ -96,8 +96,12 @@ export default function Queue({ mine = false }) {
         <h1>{mine ? 'My tickets' : 'Queue'}</h1>
         {mine && <span className="muted">Tickets where you are the primary assignee or a collaborator</span>}
         <div className="spacer" />
-        <button onClick={() => downloadCsv(queryString).catch((e) => setError(e.message))}>Export CSV</button>
-        <Link className="button primary" to="/tickets/new">New ticket</Link>
+        <button type="button" onClick={() => downloadCsv(queryString).catch((e) => setError(e.message))}>
+          Export CSV
+        </button>
+        <Link className="button primary" to="/tickets/new">
+          + New ticket
+        </Link>
       </div>
 
       <div className="card filters">
@@ -143,7 +147,7 @@ export default function Queue({ mine = false }) {
             <option value="all">Live and archived</option>
           </select>
           {[...params.keys()].length > 0 && (
-            <button type="button" className="link" onClick={() => { setSearch(''); setParams(new URLSearchParams()); }}>
+            <button type="button" className="clear-filters" onClick={() => { setSearch(''); setParams(new URLSearchParams()); }}>
               Clear filters
             </button>
           )}
