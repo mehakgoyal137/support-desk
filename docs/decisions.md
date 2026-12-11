@@ -67,9 +67,9 @@
 - **Why:** The brief requires per-ticket results, not all-or-nothing. A single UPDATE would skip the
   transition rules and timeline events. Up to 200 small transactions is fine at this scale.
 
-## Decision 8 — <a decision you later reversed>
+## Decision 8 — Deployment platform & Vercel serverless entrypoint
 
-- **Chose:**
-- **Rejected:**
-- **Why:**
-- **Later reversed:** <what changed your mind, and the commit where you changed it>
+- **Chose:** Hosting both the React frontend and Express API on Vercel, backed by Neon PostgreSQL.
+- **Rejected:** Render Web Service + Render PostgreSQL; legacy `builds` array in `vercel.json`.
+- **Why:** Neon provides free managed PostgreSQL over SSL without card verification, and Vercel runs both static Vite builds and serverless Express functions from the same GitHub repository.
+- **Later reversed:** Initially configured the API for a long-running Render process (`render.yaml`) and first added a legacy `builds` config in `vercel.json` (`e7d1b31`). Vercel CLI 68.9.0 failed with an `fsPath` error on that legacy config, so I reversed it in commit `6842ee7` to export the Express app conditionally (`require.main === module`) and route through `server/api/index.js` with `rewrites`.
