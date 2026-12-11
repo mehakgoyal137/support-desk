@@ -140,9 +140,6 @@ export default function Layout() {
           </form>
 
           <div className="user">
-            <NavLink to="/tickets/new" className="button primary small-btn">
-              + New ticket
-            </NavLink>
             <div className="user-pill">
               <span className="avatar">{user.name.slice(0, 1).toUpperCase()}</span>
               <span className="user-meta">
